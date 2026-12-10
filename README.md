@@ -13,8 +13,7 @@ A beginner-friendly Python project that uses **Nmap** to perform authorised TCP 
 - Saves timestamped `.json`, `.txt`, and `.csv` reports.
 - Exports open-port details into structured CSV files for easy analysis.
 - Includes 10 automated unit tests covering target validation, port validation, XML parsing, and CSV report generation.
-- Uses Python's standard library; no pip packages are required.
-
+- Uses Python's standard library plus `defusedxml` for safer XML parsing.
 ## Project structure
 
 ```text
@@ -56,6 +55,12 @@ python3 --version
 ```
 
 ## Quick start
+
+Install the Python dependency first (Nmap must also be installed):
+
+```bash
+python3 -m pip install -r requirements.txt
+```
 
 Clone the repository, then from its root directory run:
 
