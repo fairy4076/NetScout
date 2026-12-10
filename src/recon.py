@@ -12,7 +12,8 @@ import csv
 import ipaddress
 import json
 import shutil
-import subprocess  # nosec B404 - reviewed: used only for the fixed Nmap command belowimport sys
+import subprocess  # nosec B404 - reviewed: used only for the fixed Nmap command below
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from defusedxml import ElementTree as ET
@@ -112,14 +113,16 @@ def run_scan(target: str, ports: str, timeout: int = 120) -> dict:
         "nmap", "-sT", "-sV", "--version-light", "-T3",
         "--host-timeout", f"{timeout}s", "-p", ports, "-oX", "-", target,
     ]
-    try:
-                completed = subprocess.run(  # nosec B603 - command uses validated inputs and does not invoke a shell
+       try:
+        completed = subprocess.run(  # nosec B603 - command uses validated inputs and does not invoke a shell
             command,
             capture_output=True,
             text=True,
             timeout=timeout + 15,
             check=False,
         )
+    except subprocess.TimeoutExpired as exc:
+        raise ReconError("Nmap scan timed out.") from exc
 
     if completed.returncode != 0:
         message = completed.stderr.strip() or completed.stdout.strip() or "Nmap exited with an error."
