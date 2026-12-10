@@ -1,4 +1,4 @@
-# Network Reconnaissance & Port Scanner
+# NetScout
 
 A beginner-friendly Python project that uses **Nmap** to perform authorised TCP reconnaissance against a single private/lab IPv4 host. It identifies open TCP ports, makes light service/version guesses, and saves both JSON data and a readable text report.
 
