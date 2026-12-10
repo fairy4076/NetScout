@@ -99,6 +99,7 @@ Each scan automatically generates three timestamped reports in the output direct
 ```csv
 target,timestamp_utc,port,protocol,state,service,product,version
 127.0.0.1,2026-12-10T15:57:37+00:00,8000,tcp,open,http,SimpleHTTPServer,0.6
+```
 
 ## Example output
 
@@ -174,8 +175,3 @@ Fairy Bharwani
 
 MIT — see [`LICENSE`](LICENSE).
 
-## Testing
-
-The test suite contains 10 tests covering target validation, port validation, Nmap XML parsing, and CSV report generation, including empty scans. The tests do not run Nmap or scan a network.
-
-GitHub Actions automatically runs the test suite when changes are pushed to the repository.
