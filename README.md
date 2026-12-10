@@ -153,7 +153,7 @@ By completing this project, you practise Python functions, input validation, sub
 
 ## Author
 
-Add your name, GitHub profile, and contact details here before publishing.
+Fairy Bharwani
 
 ## License
 
