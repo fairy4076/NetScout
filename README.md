@@ -56,38 +56,23 @@ python3 --version
 
 ## Quick start
 
-Install the Python dependency first (Nmap must also be installed):
+Clone the repository and go into it:
+
+```bash
+git clone https://github.com/fairy4076/NetScout.git
+cd NetScout
+```
+
+Install the Python dependency (Nmap must also be installed):
 
 ```bash
 python3 -m pip install -r requirements.txt
 ```
 
-Clone the repository, then from its root directory run:
+Then run:
 
 ```bash
 python3 src/recon.py 127.0.0.1
-```
-
-This scans the first 1,024 TCP ports on your own computer's loopback interface. It may report no open ports; that is a valid result.
-
-Scan a specific set of ports on your own private lab machine:
-
-```bash
-python3 src/recon.py 192.168.1.20 --ports 22,80,443,8000-8010
-```
-
-Replace `192.168.1.20` with the actual private IPv4 address of a lab machine you own or have permission to test.
-
-Choose a different output folder:
-
-```bash
-python3 src/recon.py 127.0.0.1 --ports 1-100 --output my-results
-```
-
-Set a host timeout (10–600 seconds):
-
-```bash
-python3 src/recon.py 127.0.0.1 --ports 1-100 --timeout 180
 ```
 
 ## Report formats
