@@ -1,0 +1,28 @@
+NETWORK RECONNAISSANCE REPORT
+================================
+Target: 127.0.0.1
+UTC time: 2026-12-10T12:00:00+00:00
+Requested ports: 1-1024
+Method: TCP connect (-sT) with light service/version detection (-sV --version-light)
+
+SCOPE & AUTHORISATION
+Only scan systems you own or are explicitly authorised to assess.
+This tool limits targets to private, loopback, and link-local IPv4 addresses.
+
+RESULTS
+-------
+Host: 127.0.0.1 (up)
+  8000/tcp  http  Python http.server 3.x
+
+INTERPRETATION
+An open port means a service accepted a TCP connection during this scan.
+An open port is not automatically a vulnerability. Verify service purpose,
+patch level, configuration, and whether access is required.
+
+RECOMMENDED NEXT STEPS
+1. Confirm each detected service is expected and necessary.
+2. Update exposed services and remove services that are not required.
+3. Restrict administrative services to trusted systems where possible.
+4. Record evidence and retest after remediation.
+
+NOTE: This is illustrative sample output, not a real scan result.
