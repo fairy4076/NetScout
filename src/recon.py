@@ -113,7 +113,7 @@ def run_scan(target: str, ports: str, timeout: int = 120) -> dict:
         "nmap", "-sT", "-sV", "--version-light", "-T3",
         "--host-timeout", f"{timeout}s", "-p", ports, "-oX", "-", target,
     ]
-       try:
+     try:
         completed = subprocess.run(  # nosec B603 - command uses validated inputs and does not invoke a shell
             command,
             capture_output=True,
