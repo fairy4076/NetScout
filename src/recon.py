@@ -22,7 +22,9 @@ from defusedxml import ElementTree as ET
 
 DEFAULT_PORTS = "1-1024"
 MAX_PORTS = 1024
-
+ALLOWED = [ipaddress.ip_network(n) for n in (
+    "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16",
+    "127.0.0.0/8", "169.254.0.0/16")]
 
 class ReconError(Exception):
     """Expected, user-facing scanner error."""
@@ -41,11 +43,7 @@ def validate_target(value: str) -> str:
     if address.version != 4:
         raise ReconError("This beginner version supports IPv4 addresses only.")
 
-    if not (
-        address.is_private
-        or address.is_loopback
-        or address.is_link_local
-    ):
+    if not any(address in net for net in ALLOWED):
         raise ReconError(
             "For safety, only private, loopback, or link-local "
             "IPv4 targets are allowed."
