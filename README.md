@@ -12,7 +12,7 @@ A beginner-friendly Python project that uses **Nmap** to perform authorised TCP 
 - Parses Nmap XML output into structured data.
 - Saves timestamped `.json`, `.txt`, and `.csv` reports.
 - Exports open-port details into structured CSV files for easy analysis.
-- Includes 10 automated unit tests covering target validation, port validation, XML parsing, and CSV report generation.
+- Includes 11 automated unit tests covering target validation, port validation, XML parsing, and CSV report generation.
 - Uses Python's standard library plus `defusedxml` for safer XML parsing.
 ## Project structure
 
@@ -154,9 +154,8 @@ An open port is not automatically a vulnerability. Determine whether the service
 - Add a small dashboard for viewing historical results.
 - Add richer report templates and severity ratings backed by verified findings.
 
-## Learning outcomes
-
-By completing this project, you practise Python functions, input validation, subprocess execution, XML parsing, JSON output, unit testing, TCP ports, service discovery, and responsible security reporting.
+## Skills used
+This project uses, Python functions, input validation, subprocess execution, XML parsing, JSON output, unit testing, TCP ports, service discovery, and responsible security reporting.
 
 ## Author
 
