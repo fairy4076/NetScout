@@ -231,7 +231,7 @@ def run_scan(
     result = parse_nmap_xml(completed.stdout)
 
     return {
-        "tool": "Network Reconnaissance & Port Scanner",
+        "tool": "NetScout",
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "target": target,
         "ports_requested": ports,
@@ -246,7 +246,7 @@ def run_scan(
 def render_report(data: dict) -> str:
     """Create a readable text report."""
     lines = [
-        "NETWORK RECONNAISSANCE REPORT",
+        "NETSCOUT REPORT",
         "=" * 32,
         f"Target: {data['target']}",
         f"UTC time: {data['timestamp_utc']}",
