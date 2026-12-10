@@ -8,6 +8,7 @@ systems and networks that you own or have explicit permission to assess.
 from __future__ import annotations
 
 import argparse
+import csv
 import ipaddress
 import json
 import shutil
@@ -176,6 +177,35 @@ def render_report(data: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def write_csv_report(data: dict, path: Path) -> None:
+    """Export open-port results to a CSV file."""
+    fieldnames = [
+        "target",
+        "timestamp_utc",
+        "port",
+        "protocol",
+        "state",
+        "service",
+        "product",
+        "version",
+    ]
+
+    with path.open("w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=fieldnames)
+        writer.writeheader()
+
+        for host in data["hosts"]:
+            for port in host["open_ports"]:
+                writer.writerow({
+                    "target": data["target"],
+                    "timestamp_utc": data["timestamp_utc"],
+                    "port": port["port"],
+                    "protocol": port["protocol"],
+                    "state": port["state"],
+                    "service": port["service"],
+                    "product": port["product"],
+                    "version": port["version"],
+                })
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Scan one authorised private IPv4 lab target using Nmap.",
@@ -197,12 +227,16 @@ def main(argv: list[str] | None = None) -> int:
         output_dir.mkdir(parents=True, exist_ok=True)
         stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
         base = output_dir / f"scan-{target}-{stamp}"
-        json_path = base.with_suffix(".json")
-        txt_path = base.with_suffix(".txt")
+        json_path = Path(f"{base}.json")
+        txt_path = Path(f"{base}.txt")
+        csv_path = Path(f"{base}.csv")
+
         json_path.write_text(json.dumps(data, indent=2), encoding="utf-8")
         txt_path.write_text(render_report(data), encoding="utf-8")
+        write_csv_report(data, csv_path)
         print(render_report(data))
         print(f"Saved JSON: {json_path}")
+        print(f"Saved CSV: {csv_path}")
         print(f"Saved report: {txt_path}")
         return 0
     except ReconError as exc:

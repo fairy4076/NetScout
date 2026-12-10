@@ -1,6 +1,15 @@
 import unittest
+import csv
+import tempfile
+from pathlib import Path
 
-from src.recon import ReconError, parse_nmap_xml, validate_ports, validate_target
+from src.recon import (
+    ReconError,
+    parse_nmap_xml,
+    validate_ports,
+    validate_target,
+    write_csv_report,
+)
 
 
 class TargetValidationTests(unittest.TestCase):
@@ -41,5 +50,69 @@ class XmlParsingTests(unittest.TestCase):
         self.assertEqual(len(parsed["hosts"][0]["open_ports"]), 1)
 
 
+class CsvReportTests(unittest.TestCase):
+
+    def setUp(self):
+        self.data = {
+            "target": "127.0.0.1",
+            "timestamp_utc": "2026-12-10T15:00:00+00:00",
+            "hosts": [
+                {
+                    "open_ports": [
+                        {
+                            "port": 8000,
+                            "protocol": "tcp",
+                            "state": "open",
+                            "service": "http",
+                            "product": "SimpleHTTPServer",
+                            "version": "0.6",
+                        }
+                    ]
+                }
+            ],
+        }
+
+    def test_exports_open_port_to_csv(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "report.csv"
+            write_csv_report(self.data, path)
+
+            with path.open(newline="", encoding="utf-8") as file:
+                rows = list(csv.DictReader(file))
+
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["port"], "8000")
+            self.assertEqual(rows[0]["service"], "http")
+
+    def test_empty_scan_creates_csv_with_headers(self):
+        self.data["hosts"][0]["open_ports"] = []
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "empty.csv"
+            write_csv_report(self.data, path)
+
+            with path.open(newline="", encoding="utf-8") as file:
+                reader = csv.DictReader(file)
+                self.assertEqual(len(list(reader)), 0)
+                self.assertIn("port", reader.fieldnames)
+
 if __name__ == "__main__":
     unittest.main()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
