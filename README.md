@@ -155,7 +155,7 @@ An open port is not automatically a vulnerability. Determine whether the service
 - Add richer report templates and severity ratings backed by verified findings.
 
 ## Skills used
-This project uses, Python functions, input validation, subprocess execution, XML parsing, JSON output, unit testing, TCP ports, service discovery, and responsible security reporting.
+This project uses Python functions, input validation, subprocess execution, XML parsing, JSON output, unit testing, TCP ports, service discovery, and responsible security reporting.
 
 ## Author
 
