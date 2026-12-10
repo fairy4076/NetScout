@@ -18,7 +18,7 @@ A beginner-friendly Python project that uses **Nmap** to perform authorised TCP 
 ## Project structure
 
 ```text
-network-reconnaissance-port-scanner/
+NetScout/
 ├── README.md
 ├── LICENSE
 ├── .gitignore
@@ -38,6 +38,7 @@ network-reconnaissance-port-scanner/
 ## Requirements
 
 - Python 3.10 or newer
+- defusedxml
 - Nmap installed and available as the `nmap` command
 - A private/lab target you own or are authorised to test
 
@@ -126,7 +127,7 @@ The tests do not run Nmap or scan a network. They test input validation and pars
 2. `ipaddress` checks that it is private, loopback, or link-local.
 3. The requested ports are validated and capped at 1,024.
 4. Python runs Nmap with a TCP connect scan and light service detection.
-5. Nmap's XML output is parsed using `xml.etree.ElementTree`.
+5. Nmap's XML output is parsed using `defusedxml.ElementTree`.
 6. The tool saves the results as JSON, text, and CSV reports.
 ### Scan flags
 
