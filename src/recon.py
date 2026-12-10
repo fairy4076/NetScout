@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 """A beginner-friendly, lab-scoped network reconnaissance tool.
 
