@@ -10,8 +10,9 @@ A beginner-friendly Python project that uses **Nmap** to perform authorised TCP 
 - Uses Nmap TCP connect scanning (`-sT`) and light service detection (`-sV --version-light`).
 - Limits each scan to 1,024 requested TCP ports.
 - Parses Nmap XML output into structured data.
-- Saves timestamped `.json` and `.txt` reports.
-- Includes unit tests for target validation, port validation, and XML parsing.
+- Saves timestamped `.json`, `.txt`, and `.csv` reports.
+- Exports open-port details into structured CSV files for easy analysis.
+- Includes 10 automated unit tests covering target validation, port validation, XML parsing, and CSV report generation.
 - Uses Python's standard library; no pip packages are required.
 
 ## Project structure
@@ -82,6 +83,22 @@ Set a host timeout (10–600 seconds):
 ```bash
 python3 src/recon.py 127.0.0.1 --ports 1-100 --timeout 180
 ```
+
+## Report formats
+
+Each scan automatically generates three timestamped reports in the output directory:
+
+| Format | Description |
+|---|---|
+| `.txt` | Human-readable scan report |
+| `.json` | Structured scan data |
+| `.csv` | Tabular open-port information for analysis |
+
+### Example CSV output
+
+```csv
+target,timestamp_utc,port,protocol,state,service,product,version
+127.0.0.1,2026-12-10T15:57:37+00:00,8000,tcp,open,http,SimpleHTTPServer,0.6
 
 ## Example output
 
@@ -158,3 +175,10 @@ Fairy Bharwani
 ## License
 
 MIT — see [`LICENSE`](LICENSE).
+
+## Testing
+
+Run the automated tests from the repository root:
+
+```bash
+python3 -m unittest discover -s tests -v
