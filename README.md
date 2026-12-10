@@ -104,11 +104,11 @@ target,timestamp_utc,port,protocol,state,service,product,version
 
 The exact results depend on the services running on your lab machine. A sample report is provided in [`examples/sample-report.txt`](examples/sample-report.txt). Do not present sample results as if they came from your own scan.
 
-Each real run creates two files under `reports/` (or your chosen output directory):
+Each real run creates three files under `reports/` (or your chosen output directory):
 
 - `scan-TARGET-TIMESTAMP.txt` — human-readable report
 - `scan-TARGET-TIMESTAMP.json` — structured results for later analysis
-
+- `scan-TARGET-TIMESTAMP.csv` — tabular open-port details
 ## Run the tests
 
 From the repository root:
@@ -126,8 +126,7 @@ The tests do not run Nmap or scan a network. They test input validation and pars
 3. The requested ports are validated and capped at 1,024.
 4. Python runs Nmap with a TCP connect scan and light service detection.
 5. Nmap's XML output is parsed using `xml.etree.ElementTree`.
-6. The tool saves the results as JSON and a readable report.
-
+6. The tool saves the results as JSON, text, and CSV reports.
 ### Scan flags
 
 | Flag | Meaning |
@@ -158,7 +157,6 @@ An open port is not automatically a vulnerability. Determine whether the service
 
 ## Future improvements
 
-- Add CSV export.
 - Add a comparison report between two authorised scans.
 - Add optional UDP checks in a dedicated lab.
 - Add a small dashboard for viewing historical results.
@@ -178,7 +176,6 @@ MIT — see [`LICENSE`](LICENSE).
 
 ## Testing
 
-Run the automated tests from the repository root:
+The test suite contains 10 tests covering target validation, port validation, Nmap XML parsing, and CSV report generation, including empty scans. The tests do not run Nmap or scan a network.
 
-```bash
-python3 -m unittest discover -s tests -v
+GitHub Actions automatically runs the test suite when changes are pushed to the repository.
