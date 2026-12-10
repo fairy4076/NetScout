@@ -26,6 +26,11 @@ class TargetValidationTests(unittest.TestCase):
     def test_rejects_hostname(self):
         with self.assertRaises(ReconError):
             validate_target("example.com")
+            
+    def test_rejects_special_addresses(self):
+        for target in ("0.0.0.0", "255.255.255.255", "192.0.2.1"):
+            with self.assertRaises(ReconError):
+                validate_target(target)
 
 
 class PortValidationTests(unittest.TestCase):
